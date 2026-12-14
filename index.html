@@ -142,12 +142,30 @@ footer a{color:var(--muted)}
 .badgewall .sfb{width:104px;height:auto;filter:drop-shadow(0 4px 8px rgba(3,45,96,.15));transition:transform .2s}
 .badgewall .sfb:hover{transform:translateY(-3px)}
 .badgewall .sfb.flat{filter:none;mix-blend-mode:multiply}
+
+.bar-in{justify-content:space-between}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;padding:8px 12px;border-radius:4px;font:500 13.5px var(--f-body);color:var(--muted);cursor:pointer;white-space:nowrap;position:relative}
+.tabs button:hover{color:var(--ink);background:var(--surface)}
+.tabs button[aria-selected="true"]{color:#fff;background:var(--accent)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main.tabbed section{display:none;border-bottom:0;min-height:60vh}
+main.tabbed section.active{display:block;animation:tabIn .35s ease}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
+.pager button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;padding:9px 14px;font:500 13.5px var(--f-body);cursor:pointer}
+.pager button:hover{border-color:var(--accent);color:var(--accent)}
+.pager .sp{flex:1}
+@media (max-width:620px){.sheetnav{display:none}.tabs button{padding:8px 10px;font-size:13px}}
+@media (prefers-reduced-motion: reduce){main.tabbed section.active{animation:none}}
 </style>
 </head>
 <body>
 
 <header class="bar">
   <div class="bar-in">
+    <nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
     <nav class="sheetnav" aria-label="Section navigation">
       <button type="button" id="prev" aria-label="Previous section">&larr;</button>
       <span id="sheetLabel" aria-live="polite">01 / 08</span>
@@ -357,24 +375,38 @@ footer a{color:var(--muted)}
 </section>
 
 </main>
-<footer class="wrap">Manisha Dagudu · Zurich, Switzerland · <a href="#intro">Back to top</a></footer>
+<footer class="wrap">Manisha Dagudu · Zurich, Switzerland</footer>
 
 <script>
 (function(){
-  var secs=[].slice.call(document.querySelectorAll('main section'));
-  var label=document.getElementById('sheetLabel'), cur=0, n=secs.length;
+  var main=document.querySelector('main'); main.classList.add('tabbed');
+  var secs=[].slice.call(main.querySelectorAll('section'));
+  var label=document.getElementById('sheetLabel'), tabsEl=document.getElementById('tabs'), cur=0, n=secs.length, btns=[];
   function pad(i){return (i<10?'0':'')+i}
-  function set(i){cur=i;label.textContent=pad(i+1)+' / '+pad(n)}
-  function onScroll(){
-    var y=window.innerHeight*0.35, idx=0;
-    secs.forEach(function(s,i){ if(s.getBoundingClientRect().top<=y) idx=i; });
-    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) idx=n-1;
-    if(idx!==cur) set(idx);
+  secs.forEach(function(s,i){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.id='tab-'+s.id;
+    b.setAttribute('aria-controls',s.id); b.textContent=s.getAttribute('data-name')||s.id;
+    b.addEventListener('click',function(){go(i,true)}); tabsEl.appendChild(b); btns.push(b);
+    s.setAttribute('role','tabpanel'); s.setAttribute('aria-labelledby',b.id);
+    var p=document.createElement('div'); p.className='pager';
+    if(i>0){var pv=document.createElement('button'); pv.type='button'; pv.textContent='\u2190 '+(secs[i-1].getAttribute('data-name')); pv.addEventListener('click',function(){go(i-1,true)}); p.appendChild(pv);}
+    var sp=document.createElement('span'); sp.className='sp'; p.appendChild(sp);
+    if(i<n-1){var nx=document.createElement('button'); nx.type='button'; nx.textContent=(secs[i+1].getAttribute('data-name'))+' \u2192'; nx.addEventListener('click',function(){go(i+1,true)}); p.appendChild(nx);}
+    s.appendChild(p);
+  });
+  tabsEl.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){go(cur+1,true);btns[cur].focus()} if(e.key==='ArrowLeft'){go(cur-1,true);btns[cur].focus()} });
+  function go(i,push){ i=Math.max(0,Math.min(n-1,i)); cur=i;
+    secs.forEach(function(s,k){ s.classList.toggle('active',k===i); });
+    btns.forEach(function(b,k){ b.setAttribute('aria-selected',k===i?'true':'false'); b.tabIndex=k===i?0:-1; });
+    label.textContent=pad(i+1)+' / '+pad(n);
+    btns[i].scrollIntoView({block:'nearest',inline:'center'});
+    if(push&&location.hash!=='#'+secs[i].id) history.replaceState(null,'','#'+secs[i].id);
+    window.scrollTo({top:0,behavior:'smooth'});
   }
-  window.addEventListener('scroll',onScroll,{passive:true}); set(0); onScroll();
-  function go(i){ i=Math.max(0,Math.min(n-1,i)); secs[i].scrollIntoView({behavior:'smooth',block:'start'}); set(i); }
-  document.getElementById('prev').addEventListener('click',function(){go(cur-1)});
-  document.getElementById('next').addEventListener('click',function(){go(cur+1)});
+  function fromHash(){ var h=location.hash.slice(1), k=secs.findIndex(function(s){return s.id===h}); go(k<0?0:k,false); }
+  window.addEventListener('hashchange',fromHash); fromHash();
+  document.getElementById('prev').addEventListener('click',function(){go(cur-1,true)});
+  document.getElementById('next').addEventListener('click',function(){go(cur+1,true)});
 
   var email=document.getElementById('email'), btn=document.getElementById('emailBtn'), shown=false;
   btn.addEventListener('click',function(){

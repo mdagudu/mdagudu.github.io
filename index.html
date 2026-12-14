@@ -175,6 +175,18 @@ main.tabbed section.active{display:block;animation:tabIn .35s ease}
 .badgewall.marquee .bi{font-size:10px}
 @keyframes certScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.badgewall.marquee{animation:none;flex-wrap:wrap;width:auto}.certs{mask-image:none;-webkit-mask-image:none}}
+
+/* background texture: faint blueprint grid (architecture -> systems) with soft Salesforce-blue glows */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 100% 0%, rgba(87,163,253,.16), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgba(1,118,211,.10), transparent 60%),
+    linear-gradient(rgba(1,118,211,.07) 1px, transparent 1px) 0 0/120px 120px,
+    linear-gradient(90deg, rgba(1,118,211,.07) 1px, transparent 1px) 0 0/120px 120px,
+    linear-gradient(rgba(1,118,211,.035) 1px, transparent 1px) 0 0/24px 24px,
+    linear-gradient(90deg, rgba(1,118,211,.035) 1px, transparent 1px) 0 0/24px 24px,
+    #F7FAFF}
+@media print{body::after{display:none}}
 </style>
 </head>
 <body>

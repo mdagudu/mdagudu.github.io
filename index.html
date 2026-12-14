@@ -163,7 +163,7 @@ main.tabbed section.active{display:block;animation:tabIn .35s ease}
 @media (prefers-reduced-motion: reduce){main.tabbed section.active{animation:none}}
 
 /* certification carousel */
-.certs{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.certs{overflow:hidden;-webkit-mask-image:linear-gradient(#000,#000),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(#000,#000),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-size:100% 30px,100% 100%;mask-size:100% 30px,100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0}
 .certs .ct{padding-left:4px}
 .badgewall.marquee{display:flex;flex-wrap:nowrap;gap:0;width:max-content;padding:6px 0 4px;animation:certScroll 38s linear infinite}
 .certs:hover .badgewall.marquee{animation-play-state:paused}

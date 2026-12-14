@@ -127,6 +127,18 @@ ol.principles li::before{content:counter(p,decimal-leading-zero);font:500 13px v
 .blur{filter:blur(6px);user-select:none}
 footer{padding-block:30px 40px;font:400 12px var(--f-mono);color:var(--muted);letter-spacing:.05em}
 footer a{color:var(--muted)}
+
+.certs{margin-top:34px}
+.certs .ct{font:500 11px var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.badgewall{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px;padding:0;margin:0;list-style:none}
+.badgewall li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.seal{position:relative;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#57A3FD 0,#0176D3 45%,#014486 100%);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--line),0 6px 16px rgba(3,45,96,.18);color:#fff;transition:transform .2s}
+.seal:hover{transform:translateY(-3px) rotate(-3deg)}
+.seal svg{width:34px;height:34px}
+.seal .yr{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font:600 10px var(--f-body);background:var(--ink);color:#fff;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.seal.alt{background:radial-gradient(circle at 30% 25%,#D8E6FE 0,#0B5CAB 55%,#032D60 100%)}
+.badgewall .bn{font:600 13px/1.25 var(--f-body);color:var(--ink)}
+.badgewall .bi{font:500 11px var(--f-body);color:var(--muted);margin-top:-5px}
 </style>
 </head>
 <body>
@@ -152,6 +164,21 @@ footer a{color:var(--muted)}
   <ul class="tags accent">
     <li>Salesforce Administration</li><li>CRM Operations</li><li>Process Automation</li><li>Data Quality</li><li>Marketing Operations</li>
   </ul>
+
+  <div class="certs">
+    <p class="ct">Certifications</p>
+    <ul class="badgewall">
+      <li><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><span class="bn">Platform Administrator</span><span class="bi">Salesforce</span></li>
+      <li><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><span class="bn">Agentforce Specialist</span><span class="bi">Salesforce</span></li>
+      <li><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><span class="bn">Marketing Cloud Engagement Specialist</span><span class="bi">Salesforce</span></li>
+      <li><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><span class="bn">AI Associate</span><span class="bi">Salesforce</span></li>
+      <li><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><span class="bn">Platform Foundations</span><span class="bi">Salesforce</span></li>
+      <li><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span class="yr">2025</span></span><span class="bn">Agentblazer Legend</span><span class="bi">Salesforce</span></li>
+      <li><span class="seal alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></span><span class="bn">Certified ScrumMaster</span><span class="bi">Scrum Alliance</span></li>
+      <li><span class="seal alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></span><span class="bn">Claude 101</span><span class="bi">Anthropic</span></li>
+      <li><span class="seal alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></span><span class="bn">AML Advanced Compliance</span><span class="bi">VQF</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="who" data-name="Who I am">

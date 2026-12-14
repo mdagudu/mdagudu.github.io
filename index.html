@@ -22,7 +22,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}*:not(.badgewall){animation:none!important}}
 body{
   margin:0;
   background-color:var(--paper); color:var(--ink); font:400 16px/1.6 var(--f-body);
@@ -174,7 +174,7 @@ main.tabbed section.active{display:block;animation:tabIn .35s ease}
 .badgewall.marquee .bn{font-size:11.5px}
 .badgewall.marquee .bi{font-size:10px}
 @keyframes certScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){.badgewall.marquee{animation:none;flex-wrap:wrap;width:auto}.certs{mask-image:none;-webkit-mask-image:none}}
+@media (prefers-reduced-motion: reduce){.badgewall.marquee{animation-duration:70s}}
 
 /* background texture: faint blueprint grid (architecture -> systems) with soft Salesforce-blue glows */
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -408,7 +408,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 <script>
 (function(){
   (function(){ var w=document.querySelector('.badgewall'); if(!w) return; w.classList.add('marquee');
-    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     [].slice.call(w.children).forEach(function(li){ var c=li.cloneNode(true); c.setAttribute('aria-hidden','true'); w.appendChild(c); }); })();
   var main=document.querySelector('main'); main.classList.add('tabbed');
   var secs=[].slice.call(main.querySelectorAll('section'));
